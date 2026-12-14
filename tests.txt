@@ -1,0 +1,9 @@
+PASS threshold included
+PASS no rounding before comparison
+PASS zero capacity
+PASS impossible free space
+PASS local policy
+PASS missing service
+PASS healthy service
+PASS example ticket
+PASS reproduce rounded baseline failure

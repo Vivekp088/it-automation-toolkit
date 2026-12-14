@@ -1,0 +1,26 @@
+name: Project checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test support utilities
+        shell: pwsh
+        run: |
+          ./Test-Support.ps1
+          Import-Module ./Support.psm1 -Force
+          $rows = @(Get-SupportSnapshot)
+          if ($rows[0].Status -eq 'Unknown') { throw 'Storage observation failed' }
+          if ($IsWindows -and ($rows.Count -ne 3 -or $rows[1].Status -eq 'Unknown')) { throw 'Windows service check failed' }
+          if (-not $IsWindows -and $rows[1].Status -ne 'Skipped') { throw 'Expected platform skip' }
