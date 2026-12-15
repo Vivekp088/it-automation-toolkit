@@ -1,0 +1,196 @@
+:root {
+  --base: #eef5f3;
+  --card: #ffffff;
+  --type: #12323c;
+  --key: #006451;
+  --rule: #b2cfca;
+}
+nav.tracks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 18px 4vw;
+  margin: 0 auto;
+  gap: 10px;
+  max-width: 1650px;
+  white-space: normal;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.tracks strong {
+  grid-column: 1/-1;
+  font: 500 1rem/1.5 system-ui;
+  color: var(--type);
+}
+nav.tracks a {
+  display: grid;
+  align-content: start;
+  padding: 12px 16px;
+  font: 600 1rem/1.35 system-ui;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--key);
+  background: var(--card);
+}
+nav.tracks a:is(:hover, :focus) {
+  border-color: var(--key);
+  text-decoration: underline;
+}
+nav.tracks span {
+  font: 400 0.88rem/1.45 system-ui;
+  color: var(--type);
+}
+.field {
+  margin: 0;
+  color: var(--type);
+  background: var(--base);
+  font: 16px/1.55 system-ui;
+  overflow-wrap: anywhere;
+}
+.field * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.field header,
+.field main {
+  padding: 1rem 4vw;
+  margin: auto;
+  max-width: 1580px;
+}
+.field header,
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.field header {
+  border-bottom: 1px solid var(--rule);
+}
+.field header a:first-child {
+  margin-right: auto;
+  font-weight: bold;
+}
+.field h1 {
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  margin: 0.35em 0;
+}
+.field h2 {
+  line-height: 1.2;
+  margin: 0 0 14px;
+  font-size: 1.3rem;
+}
+.field a,
+.field summary,
+.field small {
+  color: var(--key);
+  font-weight: 650;
+}
+.field summary {
+  cursor: pointer;
+}
+.field section,
+.field article,
+.field details {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--card);
+  padding: clamp(14px, 2vw, 30px);
+  margin-block: 16px;
+}
+.field .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 18px;
+}
+.field p {
+  max-width: 80ch;
+}
+.field :is(button, select, input, textarea) {
+  font: inherit;
+  max-width: 100%;
+  color: var(--type);
+  background: var(--base);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 9px;
+}
+.field button {
+  cursor: pointer;
+  font-weight: 650;
+}
+.field button:is(:hover, [aria-pressed="true"]),
+.field .primary {
+  background: var(--key);
+  color: var(--base);
+}
+.field :focus-visible {
+  outline: 3px solid var(--key);
+  outline-offset: 3px;
+}
+.field label {
+  display: block;
+  margin-block: 10px;
+}
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+}
+.field pre,
+.field output {
+  display: block;
+  background: var(--base);
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-left: 3px solid var(--key);
+  margin: 12px 0;
+}
+.field table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+.field td,
+.field th {
+  padding: 9px 5px;
+  border-bottom: 1px solid var(--rule);
+}
+.field .scroll {
+  overflow: auto;
+}
+.field .list button {
+  width: 100%;
+  text-align: left;
+  margin: 4px 0;
+}
+.field progress {
+  accent-color: var(--key);
+  width: 100%;
+}
+@media (max-width: 780px) {
+  nav.tracks {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  nav.tracks a {
+    padding: 9px;
+    font-size: 0.92rem;
+  }
+  nav.tracks span {
+    font-size: 0.8rem;
+  }
+  .field .split {
+    display: block;
+  }
+  .field header a:first-child {
+    width: 100%;
+  }
+  .field .scroll table {
+    min-width: 480px;
+  }
+}

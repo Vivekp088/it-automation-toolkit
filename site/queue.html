@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Ticket queue · IT Automation & Service Desk Lab</title>
+    <link rel="stylesheet" href="field.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="samples.js"></script>
+    <script defer src="queue.js"></script>
+  </head>
+  <body class="field">
+    <header>
+      <a href="index.html">← IT Automation & Service Desk Lab</a><a href="#bench">Local lab</a
+      ><a href="guide.html#faq">FAQ</a
+      ><a href="https://github.com/Vivekp088/it-automation-toolkit">Repository ↗</a>
+    </header>
+    <main>
+      <small>IT OPERATIONS / PRACTICE INSTANCE</small>
+      <h1>Service desk queue</h1>
+      <p>
+        Run the morning queue, assign work by impact and urgency, then confirm a recovery. This
+        independent sandbox uses sample devices. Use fictional notes only. Your changes stay in this
+        tab session.
+      </p>
+      <div class="bar">
+        <button class="primary" id="bulk">Auto-triage new tickets</button
+        ><button id="export">Export queue JSON</button><button id="reset">Reset practice</button>
+      </div>
+      <output id="summary"></output>
+      <details>
+        <summary>Log a new incident</summary>
+        <label
+          >Summary <input maxlength="90" id="subject" placeholder="What stopped working?"
+        /></label>
+        <div class="bar">
+          <label
+            >Practice snapshot
+            <select id="template"></select></label
+          ><label
+            >Impact
+            <select id="impact">
+              <option>One person</option>
+              <option>Team</option>
+              <option>Site</option>
+            </select></label
+          ><label
+            >Urgency
+            <select id="urgency">
+              <option>Workaround available</option>
+              <option>Blocked</option>
+            </select></label
+          ><button id="create">Create ticket</button>
+        </div>
+      </details>
+      <div class="split">
+        <section>
+          <h2>Assigned work</h2>
+          <label
+            >Show
+            <select id="filter">
+              <option>All</option>
+              <option>New</option>
+              <option>Assigned</option>
+              <option>In progress</option>
+              <option>Pending</option>
+              <option>Resolved</option>
+              <option>Closed</option>
+            </select></label
+          >
+          <div class="list" id="tickets"></div>
+        </section>
+        <section>
+          <small id="number"></small>
+          <h2 id="subjectLine"></h2>
+          <p id="context"></p>
+          <div class="bar">
+            <button id="route">Run rules</button><a id="inspect">Inspect both snapshots ↗</a>
+          </div>
+          <output id="result"></output>
+          <label
+            >Assignment group
+            <select id="group">
+              <option>Unassigned</option>
+              <option>Desktop</option>
+              <option>Network</option>
+              <option>Systems</option>
+              <option>Monitoring</option>
+            </select></label
+          >
+          <label
+            >Work note
+            <textarea
+              id="note"
+              maxlength="700"
+              placeholder="Document what you checked or why you reassigned the ticket."
+            ></textarea>
+          </label>
+          <div class="bar">
+            <button id="assign">Assign</button><button id="take">Start work</button
+            ><button id="hold">Await user</button><button id="verify">Check recovery</button
+            ><button id="resolve">Resolve</button><button id="reopen">Reopen</button
+            ><button id="close">Close</button>
+          </div>
+          <label
+            ><input type="checkbox" id="confirm" /> Requester confirmed recovery in this
+            exercise</label
+          >
+          <output id="notice">Run the rules first.</output>
+          <h3>Activity</h3>
+          <ol id="log"></ol>
+        </section>
+      </div>
+      <section id="automation">
+        <h2>How the automation works</h2>
+        <p>
+          New → Assigned → In progress → Resolved → Closed. A pending ticket returns to work when
+          the user responds. Reopen if the symptom returns. Save a work note with each manual
+          action. Notes left in the editor are drafts.
+        </p>
+        <p>
+          Priority starts at P4. Each impact level and a blocked user move it up one level. The
+          rules evaluate the before snapshot and route missing evidence to Monitoring, DNS issues to
+          Network, Linux or reboot work to Systems and other cases to Desktop. Running the batch
+          again leaves assigned work alone.
+        </p>
+        <p>
+          Check recovery evaluates a second synthetic snapshot. Record the result before resolving.
+          Only close after the requester confirms. The sandbox never changes a device or sends
+          tickets to ServiceNow.
+        </p>
+      </section>
+      <section id="bench">
+        <h2>Run the automation in PowerShell 7.2+</h2>
+        <p>
+          Download the repository. In its root, run the demo against sample observations. The queue
+          export also feeds the batch report below. Use a new output folder for each run.
+        </p>
+        <pre>
+./Invoke-SupportDesk.ps1 -Mode Demo -Ticket INC1001 -OutputDirectory ./reports
+./Export-AssignmentPlan.ps1 -Queue ./queue.json -OutputFile ./assignments.csv</pre>
+        <p>
+          Compare the CSV with the queue, reopen a case and regenerate the plan. Closed tickets
+          should disappear.
+          <a
+            href="https://github.com/Vivekp088/it-automation-toolkit/blob/main/docs/enterprise-labs.md"
+            >Endpoint history, backup verification and administration</a
+          >
+          ·
+          <a
+            href="https://github.com/Vivekp088/it-automation-toolkit/blob/main/collectors/Collect-Endpoint.ps1"
+            >Read-only collector</a
+          >
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,6 +1,10 @@
 <div align="center">
 
-# Endpoint Assist
+# IT Automation & Service Desk Lab
+
+Turn a request into an assigned ticket. Automate routine checks and verify the result with the user.
+
+[Open the ticket queue](https://vivekp088.github.io/work/tools/queue.html) · [Local exercise](https://vivekp088.github.io/work/tools/queue.html#bench)
 
 **Read-only endpoint diagnostics. Clear technician handoffs.**
 
@@ -133,3 +137,13 @@ Open [site/datasets.html](site/datasets.html) on the local server. Six fictional
 ## Start learning
 
 The public entry page now opens three short interactive beginner lessons using the project's actual teaching fixtures and assessment engine. Each lesson gives a task, optional hint, retry feedback and an explanation. The complete investigation or technician workspace is available separately at `site/workspace.html`; dataset links with existing query parameters still open the full tool. No account, installation, or persistent learning record is required.
+
+## Work a shift
+
+Open the ticket queue, run automatic triage twice and confirm that the second batch leaves assignments intact. Start one case, compare snapshots and document the recovery. Close it after caller confirmation and export the queue. The records are synthetic and stored in the current tab session. The exercise uses an independent ticket lifecycle with no ServiceNow connection.
+
+Move the exported queue.json to the repository root and run the command in PowerShell 7.2 or later. The plan includes ID, priority, team and state. It excludes closed work and free-text notes. Use a fresh output path.
+
+```powershell
+./Export-AssignmentPlan.ps1 -Queue ./queue.json -OutputFile ./assignments.csv
+```
