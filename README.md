@@ -125,3 +125,7 @@ The original regression suite and example remain available: [source](Support.psm
 Read-only educational toolkit, not an endpoint management platform. No remote access, automatic repair, elevated permissions or transmission. Non-Windows systems skip Windows service checks. Comparisons assume the operator confirms the same device and volume. Reports are not tamper-proof. Actual printing must be verified separately.
 
 [Portfolio support case study](https://github.com/Vivekp088/Vivekp088/blob/main/work/support.md)
+
+## Practice data and fleet history
+
+Open [site/datasets.html](site/datasets.html) on the local server. Six fictional tickets provide matching before/after JSON files and a one-click practice flow. The 1,000-observation JSONL supports the local `python import_fleet.py fleet.jsonl --database fleet.sqlite` importer. It validates every snapshot using the existing engine and creates a new database only after all records pass. Use the local collector for authorized native data. See the library for step-by-step exercises.

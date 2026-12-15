@@ -75,3 +75,5 @@ $("draft-note").onclick=()=>{
  $("notes").value=note.slice(0,1000);$("notes").focus()
 }
 
+
+{const name=new URLSearchParams(location.search).get("ticket");if(PracticeTickets.names.includes(name)){const pair=PracticeTickets.pair(name);generation++;current=pair[1];baseline=pair[0];$("confirm").checked=false;$("filter").value="all";resetNotes();const symptom=["printer","slow","network","updates"].includes(name)?name:"general";document.querySelector('input[value="'+symptom+'"]').checked=true;updateTriage();message("Loaded practice ticket: "+name+". Confirm same endpoint and volume to compare.");}}
