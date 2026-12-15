@@ -14,7 +14,7 @@ $("priorities").replaceChildren();const focus=playbooks[chosen()].checks;for(con
 $("comparison").textContent=comparison.length?comparison.filter(x=>x.changed).length+" changed states · baseline "+baseline.captured_at:baseline?notice||"Confirm the endpoint and volume to compare.":"No baseline selected.";
 for(const id of ["json","csv","print"])$(id).disabled=!current;
 renderTable();if(notice)message(notice,true);else message(current?"Observation assessed locally.":"No current observation.");}
-function renderTable(){$("findings").replaceChildren();for(const r of visible()){const tr=el("tr");tr.append(el("td",r.name),el("td",r.status,"state "+r.status),el("td",r.detail),el("td",r.next),el("td",r.before||"—"));$("findings").append(tr);}}
+function renderTable(){$("findings").replaceChildren();for(const r of visible()){const tr=el("tr");tr.setAttribute("role","row");const cells=[el("td",r.name),el("td",r.status,"state "+r.status),el("td",r.detail),el("td",r.next),el("td",r.before||"—")];for(const [i,td] of cells.entries()){td.dataset.label=["Check","Status","Evidence","Next step","Baseline"][i];td.setAttribute("role","cell");tr.append(td);}$("findings").append(tr);}}
 function sample(){generation++;current=Endpoint.sample($("scenario").value);baseline=$("scenario").value==="after"?Endpoint.sample("before"):null;$("confirm").checked=!!baseline;$("current").value="";$("baseline").value="";$("filter").value="all";resetNotes();draw();}
 async function importFile(which){const file=$(which).files[0];if(!file)return;if(which==="current"&&!permitReplacement()){$(which).value="";return;}const epoch=++generation;try{if(file.size>65536)throw Error("Snapshot exceeds 64 KiB");const value=Endpoint.parse(await file.text());if(epoch!==generation)return;if(which==="current"){current=value;baseline=null;$("baseline").value="";resetNotes();}else baseline=value;$("confirm").checked=false;$("filter").value="all";draw();message("Imported "+which+" snapshot. Review the source and scope.");}catch(e){if(epoch!==generation)return;if(which==="current"){current=null;baseline=null;resetNotes();}else baseline=null;$("confirm").checked=false;draw();message("Import rejected: "+e.message,true);}}
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=el("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -60,7 +60,7 @@ for(const job of document.querySelectorAll("[data-job]")){
   previousScenario=job.dataset.job==="printer"?"before":"after"
   $("scenario").value=previousScenario
   document.querySelector('input[value="'+job.dataset.job+'"]').checked=true
-  sample();updateTriage()
+  sample();const pair=PracticeTickets.pair(job.dataset.job);current=job.dataset.job==="printer"?pair[0]:pair[1];baseline=job.dataset.job==="printer"?null:pair[0];$("confirm").checked=!!baseline;updateTriage();message(job.dataset.job==="printer"?"Practice case: investigate the stopped Spooler.":"Practice case: three changed diagnostic states. Review them and prepare a note.");
   $("ticket").value=job.dataset.job==="printer"?"PRINT-014":"PC-027"
   $("triage").scrollIntoView({block:"center"})
  }
