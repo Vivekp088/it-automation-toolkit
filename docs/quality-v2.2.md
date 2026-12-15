@@ -1,0 +1,3 @@
+# Technician workflow refinement
+
+The worksheet starts from the reported support symptom rather than a generic dashboard. Playbooks prioritize checks without asserting root cause. The field guide is separate. Python history now refuses mixed platforms under one alias unless explicitly scoped. Linux collection selects the longest matching mounted path from DriveInfo rather than always using /. The same endpoint and volume still require operator confirmation; no automatic device identity assurance. The collector needs real mounted-volume acceptance on an authorized Linux host. No automatic remediation or AD/Graph integration claims.

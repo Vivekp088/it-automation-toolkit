@@ -17,9 +17,9 @@ Vivek Patel · IT operations · PowerShell automation
 
 IT Automation Toolkit is a read-only endpoint diagnostics and administration laboratory that transforms system observations into structured technician assessments. I built this project to investigate common support issues, distinguish missing information from verified findings, and compare diagnostic states across repeated observations. The toolkit combines PowerShell, Windows CIM, Linux system metadata, Python, SQLite and portable reporting to explore system health, security posture, troubleshooting and evidence-based handoffs without automatically modifying endpoints.
 
-## Technician workspace v2.1
+## Technician Workbench v2.2
 
-Launch the browser workspace locally with `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open http://127.0.0.1:8080. Import an actual collector JSON snapshot, filter findings, compare an earlier snapshot after confirming same endpoint and volume, and export a technician handoff. All browser processing is local; the website cannot inspect a device directly. Synthetic examples are supplied. Browser timestamps use an ISO subset and millisecond comparison precision; numeric counters must be safe JavaScript integers. Python remains the canonical full history implementation. CI compares policy states across engines and exercises browser workflows.
+Launch the browser workspace locally with `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open http://127.0.0.1:8080. Start with a reported symptom, import collector JSON, inspect relevant checks, compare an earlier snapshot after confirming same endpoint and volume, and export a technician handoff. The separate [field guide](site/guide.html) contains setup and engineering notes. History reports refuse ambiguous platform aliases unless `--platform` is selected. All browser processing is local; the website cannot inspect a device directly. Synthetic examples are supplied. Browser timestamps use an ISO subset and millisecond comparison precision; numeric counters must be safe JavaScript integers. Python remains the canonical full history implementation. CI compares policy states across engines and exercises browser workflows.
 
 ## Enterprise edition v2.0
 

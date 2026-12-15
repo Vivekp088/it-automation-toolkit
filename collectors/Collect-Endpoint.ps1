@@ -11,7 +11,17 @@ $m=[ordered]@{storage_total=$null;storage_free=$null;memory_total=$null;memory_f
     cpu_percent=$null;eventlog=$null;spooler=$null;firewall_enabled=$null;defender_enabled=$null;
     reboot_indicator=$null;system_errors_sample=$null;machine_apps_count=$null;dns_resolved=$null}
 try {
-    $drive=[IO.DriveInfo]::new([IO.Path]::GetPathRoot([Environment]::CurrentDirectory))
+    $location=[IO.Path]::GetFullPath($ExecutionContext.SessionState.Path.CurrentFileSystemLocation.ProviderPath)
+    if($IsLinux){
+        $mounts=@([IO.DriveInfo]::GetDrives() | Where-Object {
+            $root=$_.Name.TrimEnd('/')
+            $location -eq $_.Name -or $location.StartsWith($root+'/',[StringComparison]::Ordinal)
+        } | Sort-Object {$_.Name.Length} -Descending)
+        if(!$mounts.Count){throw 'No matching mounted volume'}
+        $drive=$mounts[0]
+    } else {
+        $drive=[IO.DriveInfo]::new([IO.Path]::GetPathRoot($location))
+    }
     $m.storage_total=[long]$drive.TotalSize
     $m.storage_free=[long]$drive.AvailableFreeSpace
 } catch { Write-Verbose 'Storage unavailable' }
