@@ -23,6 +23,9 @@ const make = (i, title, impact, urgency, id) => ({
 function seed() {
   return labels.map((v, i) => make(i, v, [0, 1, 2, 0, 1, 1][i], i % 2 ? 0 : 1, i + 1001));
 }
+// Drafts are private to the open page. Only committed notes enter the audit log.
+const drafts = new Map();
+$("note").oninput = () => drafts.set(current.id, $("note").value);
 let records = seed(),
   current;
 try {
@@ -91,7 +94,7 @@ function show(t, msg) {
   $("inspect").rel = "noopener";
   $("group").value = t.group;
   $("confirm").checked = false;
-  $("note").value = "";
+  $("note").value = drafts.get(t.id) || "";
   $("result").textContent =
     t.state === "New"
       ? "Awaiting triage"
@@ -141,13 +144,15 @@ $("create").onclick = () => {
   $("filter").value = "All";
   show(t);
 };
-$("route").onclick = () =>
+$("route").onclick = () => {
+  $("filter").value = "All";
   show(
     current,
     route(current)
       ? "Assigned to " + current.group
       : "Already routed. Use Assign for manual changes.",
   );
+};
 const transitions = {
   assign: [["New", "Assigned", "In progress", "Pending"], "Assigned"],
   take: [["Assigned", "Pending"], "In progress"],
@@ -169,6 +174,7 @@ for (const [action, [from, to]] of Object.entries(transitions))
     if (!note) return warn("Enter a work note first.");
     if (action === "assign") t.group = $("group").value;
     if (["assign", "reopen", "hold"].includes(action)) t.verified = false;
+    drafts.delete(t.id);
     t.state = to;
     t.log.push(to + " · " + t.group + " — " + note);
     $("filter").value = "All";
@@ -183,12 +189,11 @@ $("verify").onclick = () => {
       ? "No outstanding review or unknown checks in after snapshot."
       : "Further work needed.",
   );
-  let note = $("note").value;
   show(current);
-  $("note").value = note;
 };
 $("reset").onclick = () => {
   if (confirm("Replace the queue and notes with six practice tickets?")) {
+    drafts.clear();
     records = seed();
     $("filter").value = "All";
     show(records[0]);

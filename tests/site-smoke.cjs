@@ -17,9 +17,15 @@ const pw = require("playwright"),
       const download = async (selector) => {
         const [d] = await Promise.all([p.waitForEvent("download"), p.click(selector)]);
         assert(await d.path());
+        assert(!fs.readFileSync(await d.path(), "utf8").includes("Private unfinished draft"));
       };
       await p.goto(new URL("queue.html", process.env.IT_URL || "http://127.0.0.1:8765/").href);
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await p.fill("#note", "Unsubmitted draft");
+      await p.locator("#tickets button").first().click();
+      assert.equal(await p.inputValue("#note"), "");
+      await p.getByRole("button", { name: /INC1001/ }).click();
+      assert.equal(await p.inputValue("#note"), "Unsubmitted draft");
       await p.click("#bulk");
       await p.click("#bulk");
       assert.match(await p.innerText("#notice"), /^0 new/);
@@ -42,6 +48,7 @@ const pw = require("playwright"),
       await p.fill("#subject", "Access issue");
       await p.click("#create");
       assert.match(await p.innerText("#summary"), /7 tickets/);
+      await p.fill("#note", "Private unfinished draft");
       await download("#export");
       assert.deepEqual(pageErrors, []);
       await p.close();
