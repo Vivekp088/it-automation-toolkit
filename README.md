@@ -1,6 +1,6 @@
 <div align="center">
 
-# IT Automation Toolkit
+# IT Automation Toolkit · Enterprise Edition
 
 **Read-only endpoint diagnostics. Clear technician handoffs.**
 
@@ -13,7 +13,29 @@ Vivek Patel · IT operations · PowerShell automation
 
 </div>
 
-A personal engineering project developed with AI assistance to reproduce the workflow of a help desk technician investigating storage and printing problems. The toolkit turns bounded observations into a console summary, portable JSON evidence and a printable offline HTML handoff. It does not change endpoint settings.
+## Abstract
+
+IT Automation Toolkit is a read-only endpoint diagnostics and administration laboratory that transforms system observations into structured technician assessments. I built this project to investigate common support issues, distinguish missing information from verified findings, and compare diagnostic states across repeated observations. The toolkit combines PowerShell, Windows CIM, Linux system metadata, Python, SQLite and portable reporting to explore system health, security posture, troubleshooting and evidence-based handoffs without automatically modifying endpoints.
+
+## Enterprise edition v2.0
+
+| Component | Function |
+| --- | --- |
+| [Endpoint collector](collectors/Collect-Endpoint.ps1) | Windows/Linux local observations, optional DNS |
+| [History and policy engine](enterprise.py) | Validation, idempotent ingestion, SQLite and offline dashboard |
+| [Backup verification](verify_backup.py) | SHA-256 comparison of independent files |
+| [SQL history](sql/history.sql) | Joins, grouped counts and state-change window queries |
+| [Jupyter analytics](notebooks/endpoint_analytics.ipynb) | Synthetic observation history and visualization |
+| [Administration labs](docs/enterprise-labs.md) | Troubleshooting, AD/Graph learning and backup exercises |
+| [Architecture](docs/engineering-v2.md) | Metric contract, privacy, engineering decisions and failure journal |
+
+```sh
+python enterprise.py ingest fixtures/enterprise-before.json
+python enterprise.py ingest fixtures/enterprise-after.json
+python enterprise.py report
+```
+
+Open endpoint-report.html. Expected synthetic review counts: five before, zero after. Run the authorized native collector separately using PowerShell; the guide explains real observation scope and privacy. Python 3.10+ is required for v2 analytics. The original technician handoff below remains available. No actual tenant or managed fleet integration is claimed.
 
 ## Quick start
 

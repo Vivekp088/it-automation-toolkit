@@ -1,0 +1,23 @@
+{
+  "schema": 2,
+  "snapshot_id": "sample-missing",
+  "device": "LAB-2",
+  "captured_at": "2026-01-12T12:00:00Z",
+  "platform": "windows",
+  "provenance": "synthetic",
+  "metrics": {
+    "storage_total": null,
+    "storage_free": null,
+    "memory_total": null,
+    "memory_free": null,
+    "cpu_percent": null,
+    "eventlog": null,
+    "spooler": null,
+    "firewall_enabled": null,
+    "defender_enabled": null,
+    "reboot_indicator": null,
+    "system_errors_sample": null,
+    "machine_apps_count": null,
+    "dns_resolved": null
+  }
+}

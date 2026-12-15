@@ -1,0 +1,23 @@
+{
+  "schema": 2,
+  "snapshot_id": "sample-after",
+  "device": "LAB-1",
+  "captured_at": "2026-01-12T11:00:00Z",
+  "platform": "windows",
+  "provenance": "synthetic",
+  "metrics": {
+    "storage_total": 100000,
+    "storage_free": 23000,
+    "memory_total": 16000,
+    "memory_free": 5600,
+    "cpu_percent": 31,
+    "eventlog": "Running",
+    "spooler": "Running",
+    "firewall_enabled": true,
+    "defender_enabled": true,
+    "reboot_indicator": false,
+    "system_errors_sample": 1,
+    "machine_apps_count": 28,
+    "dns_resolved": null
+  }
+}
