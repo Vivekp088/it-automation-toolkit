@@ -1,2 +1,10 @@
 reports/
 artifacts/
+*.sqlite
+*.sqlite-*
+endpoint-report*.html
+private-*
+.ipynb_checkpoints/
+notebooks/*executed.ipynb
+__pycache__/
+.venv/
