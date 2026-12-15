@@ -1,0 +1,1 @@
+"use strict";const input=document.getElementById("capacity"),output=document.getElementById("capacityResult");function show(){const v=Number(input.value);output.textContent=input.value===""||!Number.isFinite(v)||v<0||v>100?"Unknown — enter 0–100.":v<15?"Review — below the threshold.":"OK — at or above the threshold.";}input.addEventListener("input",show);show();

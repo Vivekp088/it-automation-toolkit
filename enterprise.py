@@ -96,13 +96,17 @@ def ingest(source,database):
             db.executemany("INSERT INTO finding VALUES (?,?,?,?)",[(r["snapshot_id"],*row) for row in rows])
     return {"result":"inserted","id":r["snapshot_id"],"findings":dict(Counter(x[1] for x in rows))}
 
-def history(database,device,provenance):
+def history(database,device,provenance,platform=None):
     if not re.fullmatch(r"LAB-[0-9]{1,6}",device) or provenance not in ("synthetic","native"): raise ValueError("Invalid report scope")
+    if platform is not None and platform not in ("windows","linux","other"): raise ValueError("Invalid platform")
     with closing(sqlite3.connect(Path(database).resolve().as_uri()+"?mode=ro",uri=True)) as db:
         db.row_factory=sqlite3.Row
         if db.execute("PRAGMA integrity_check").fetchone()[0]!="ok" or db.execute("PRAGMA foreign_key_check").fetchall(): raise ValueError("History integrity failure")
         records=[]
-        for row in db.execute("SELECT id,utc,platform FROM snapshot WHERE device=? AND provenance=? ORDER BY utc,id",(device,provenance)):
+        platforms=[x[0] for x in db.execute("SELECT DISTINCT platform FROM snapshot WHERE device=? AND provenance=?",(device,provenance))]
+        if platform is None and len(platforms)>1: raise ValueError("Alias spans multiple platforms; select --platform explicitly")
+        platform=platform or (platforms[0] if platforms else None)
+        for row in db.execute("SELECT id,utc,platform FROM snapshot WHERE device=? AND provenance=? AND platform=? ORDER BY utc,id",(device,provenance,platform)):
             r=dict(row);r["findings"]=[dict(x) for x in db.execute("SELECT check_name,status,detail FROM finding WHERE snapshot_id=? ORDER BY check_name",(r["id"],))]
             r["counts"]=dict(Counter(x["status"] for x in r["findings"]))
             records.append(r)
@@ -124,11 +128,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="action",required=True)
     i=sub.add_parser("ingest");i.add_argument("snapshot");i.add_argument("--database",default="endpoint.sqlite")
-    r=sub.add_parser("report");r.add_argument("--database",default="endpoint.sqlite");r.add_argument("--device",default="LAB-1");r.add_argument("--provenance",choices=["synthetic","native"],default="synthetic");r.add_argument("--output",default="endpoint-report.html")
+    r=sub.add_parser("report");r.add_argument("--database",default="endpoint.sqlite");r.add_argument("--device",default="LAB-1");r.add_argument("--platform",choices=["windows","linux","other"]);r.add_argument("--provenance",choices=["synthetic","native"],default="synthetic");r.add_argument("--output",default="endpoint-report.html")
     a=p.parse_args()
     if a.action=="ingest":print(json.dumps(ingest(a.snapshot,a.database),indent=2))
     else:
-        records=history(a.database,a.device,a.provenance)
+        records=history(a.database,a.device,a.provenance,a.platform)
         with Path(a.output).open("x",encoding="utf-8") as f:f.write(render(records,a.device,a.provenance))
         print(f"Created report with {len(records)} observations")
 if __name__=="__main__":main()
