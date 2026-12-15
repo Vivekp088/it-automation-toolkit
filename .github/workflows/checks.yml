@@ -12,9 +12,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Test support utilities
         shell: pwsh
         run: |
@@ -24,3 +21,13 @@ jobs:
           if ($rows[0].Status -eq 'Unknown') { throw 'Storage observation failed' }
           if ($IsWindows -and ($rows.Count -ne 3 -or $rows[1].Status -eq 'Unknown')) { throw 'Windows service check failed' }
           if (-not $IsWindows -and $rows[1].Status -ne 'Skipped') { throw 'Expected platform skip' }
+      - name: Test report workflow
+        shell: pwsh
+        run: ./Test-SupportDesk.ps1
+      - name: Generate example report
+        shell: pwsh
+        run: ./Invoke-SupportDesk.ps1 -Mode Demo -OutputDirectory ./artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: support-report-${{ matrix.os }}
+          path: artifacts/

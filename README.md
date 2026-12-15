@@ -1,48 +1,90 @@
-# IT automation toolkit
-**Vivek Patel · PowerShell 7.2+ · Local help desk triage**
+<div align="center">
 
-A small, read-only toolkit for a service desk technician handling low storage and printing tickets. It inspects the local volume and, on Windows, checks EventLog and Spooler. Nothing is restarted, deleted or transmitted. No elevation is requested.
+# IT Automation Toolkit
 
-## Start with the synthetic example
+**Read-only endpoint diagnostics. Clear technician handoffs.**
+
+Vivek Patel · IT operations · PowerShell automation
+
+![PowerShell](https://img.shields.io/badge/PowerShell-7.2%2B-5391FE?logo=powershell)
+[![Checks](https://github.com/Vivekp088/it-automation-toolkit/actions/workflows/checks.yml/badge.svg)](https://github.com/Vivekp088/it-automation-toolkit/actions/workflows/checks.yml)
+
+[Guided demo](docs/demo.md) · [Architecture](docs/architecture.md) · [Portfolio](https://vivekp088.github.io/)
+
+</div>
+
+A personal engineering project developed with AI assistance to reproduce the workflow of a help desk technician investigating storage and printing problems. The toolkit turns bounded observations into a console summary, portable JSON evidence and a printable offline HTML handoff. It does not change endpoint settings.
+
+## Quick start
+
+Install PowerShell 7.2+ and clone the repository. From a PowerShell prompt:
 
 ```powershell
-pwsh -NoProfile -File ./Example.ps1
-pwsh -NoProfile -File ./Test-Support.ps1
+git clone https://github.com/Vivekp088/it-automation-toolkit.git
+cd it-automation-toolkit
+./Invoke-SupportDesk.ps1 -Mode Demo -OutputDirectory ./reports
 ```
 
-[Example output](example.txt) · [Nine checks](tests.txt) · [Source](Support.psm1)
+Open the generated HTML file in a browser. Demo mode is the default and uses fictional observations. There are no external packages.
 
-## Local use
-
-In PowerShell 7.2 or later, from the project folder:
-
-```powershell
-Import-Module ./Support.psm1 -Force
-$rows = @(Get-SupportSnapshot -WarningPercent 15)
-$rows | Format-Table
-Format-TicketSummary -Rows $rows
-$rows | ConvertTo-Json
-```
-
-The volume is selected from the process working directory. For another volume, pass its capacity and available bytes directly to Get-VolumeAssessment. Use Get-ServiceAssessment with your own list of required services and a hashtable of observed statuses to apply a different policy.
-
-## Failure analysis
-
-A calculation that rounds first turns 14.999% into 15.00%. Testing the rounded value against a 15% threshold misses the warning. The regression suite reproduces that case and checks the full-precision comparison. The display now shows three decimals. Invalid readings return Unknown. Exactly 15% is acceptable under the default rule.
-
-## Support handoff
-
-| Result | Follow-up |
+| Mode | Purpose |
 | --- | --- |
-| OK | Record the observation and continue troubleshooting the symptom. |
-| Review | Confirm policy and business impact. A stopped print spooler can be intentional. |
-| Unknown | Check permissions and collection availability before drawing a conclusion. |
-| Skipped | Record the unsupported platform and obtain a Windows observation if needed. |
+| Demo | Reproducible synthetic snapshot |
+| Fixture | Import normalized storage and service observations from JSON |
+| Local | Read local working-directory volume and Windows service states |
 
-For a printing issue, confirm affected users and printers, inspect the queue through approved tools, then compare the service observation with policy. After authorized remediation, repeat the snapshot and verify an actual print with the user. A healthy service alone does not close the ticket.
+```powershell
+./Invoke-SupportDesk.ps1 -Mode Local -Ticket CASE-42
+```
 
-## Validation boundary
+Export is optional. Use a trusted local directory and review output before sharing.
 
-I ran the examples, tests and local storage check under PowerShell 7.6.9 on Linux. The [Windows and Linux CI runs](https://github.com/Vivekp088/Vivekp088/actions/runs/49355788264) also passed. On Windows Server 2025 the workflow checked native volume collection and service enumeration, including a known EventLog state. The deterministic service examples use synthetic responses. A server runner does not cover every desktop policy. Review output before placing it in a support ticket. No automatic file export or remote collection is enabled.
+## Workflow
 
-[Illustrative Outlook ticket](https://github.com/Vivekp088/Vivekp088/blob/main/work/support.md) · [Portfolio](https://github.com/Vivekp088)
+```mermaid
+flowchart LR
+  A[Ticket] --> B[Collect or import]
+  B --> C[Assess evidence]
+  C --> D[Review follow-up]
+  D --> E[Export handoff]
+  E --> F[Compare later snapshot]
+```
+
+## Reproducible engineering case study
+
+At a 15% storage threshold, rounding 14.999% to two decimal places incorrectly hides a warning. The existing evaluator compares the unrounded value, displays three decimals, and preserves invalid readings as Unknown.
+
+| Observation | Before fixture | After fixture |
+| --- | --- | --- |
+| Storage | Review | OK |
+| EventLog | OK | OK |
+| Spooler | Review | OK |
+
+The new report workflow compares observations without claiming a successful repair. The [guided demo](docs/demo.md) shows how to reproduce both snapshots and the handoff report.
+
+## Technology and skills
+
+| Technology | Purpose |
+| --- | --- |
+| PowerShell 7 | Modules, CLI, typed parameters, platform-aware diagnostics |
+| .NET | Filesystem capacity, safe file creation and HTML encoding |
+| JSON | Versioned evidence and snapshot comparison |
+| HTML/CSS | Portable responsive technician report |
+| GitHub Actions | Windows and Linux regression checks and demo artifacts |
+
+[System architecture](docs/architecture.md) documents the data contract, security boundaries and trade-offs.
+
+## Validation
+
+```powershell
+./Test-Support.ps1
+./Test-SupportDesk.ps1
+```
+
+The original regression suite and example remain available: [source](Support.psm1), [example](Example.ps1), [recorded output](example.txt), [original recorded tests](tests.txt). New checks cover report construction, fixture validation, missing evidence, comparison compatibility, unique export paths and HTML encoding.
+
+## Limitations
+
+Read-only educational toolkit, not an endpoint management platform. No remote access, automatic repair, elevated permissions or transmission. Non-Windows systems skip Windows service checks. Comparisons assume the operator confirms the same device and volume. Reports are not tamper-proof. Actual printing must be verified separately.
+
+[Portfolio support case study](https://github.com/Vivekp088/Vivekp088/blob/main/work/support.md)
