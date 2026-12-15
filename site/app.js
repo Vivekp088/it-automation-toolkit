@@ -52,3 +52,26 @@ for(const e of document.querySelectorAll('input[name=symptom]'))e.addEventListen
   setTimeout(()=>URL.revokeObjectURL(link.href),5000);
  });
 })();
+
+
+for(const job of document.querySelectorAll("[data-job]")){
+ job.onclick=()=>{
+  if((current?.provenance!=="synthetic"||$("current").files.length||$("baseline").files.length||$("notes").value||$("ticket").value)&&!confirm("Replace this ticket with a practice case? Export first to keep your work."))return
+  previousScenario=job.dataset.job==="printer"?"before":"after"
+  $("scenario").value=previousScenario
+  document.querySelector('input[value="'+job.dataset.job+'"]').checked=true
+  sample();updateTriage()
+  $("ticket").value=job.dataset.job==="printer"?"PRINT-014":"PC-027"
+  $("triage").scrollIntoView({block:"center"})
+ }
+}
+$("draft-note").onclick=()=>{
+ if(!current){message("Load a snapshot first.",true);return}
+ if($("notes").value.trim()&&!confirm("Replace your existing note with a draft?"))return
+ const tags=playbooks[chosen()].checks
+ const focus=rows.filter(r=>!tags.length||tags.includes(r.name))
+ const lines=focus.filter(r=>r.changed||r.status!=="OK").map(r=>r.name+": "+(r.changed?r.before+" → ":"")+r.status)
+ const note=[current.provenance==="synthetic"?"Practice case":"Local snapshot",chosen()+" · "+current.captured_at,...(lines.length?lines:["No exceptions in the selected checks."]),playbooks[chosen()].text,"Caller confirmation: "].join("\n")
+ $("notes").value=note.slice(0,1000);$("notes").focus()
+}
+

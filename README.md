@@ -1,6 +1,6 @@
 <div align="center">
 
-# IT Automation Toolkit · Enterprise Edition
+# Endpoint Assist
 
 **Read-only endpoint diagnostics. Clear technician handoffs.**
 
@@ -9,11 +9,18 @@ Vivek Patel · IT operations · PowerShell automation
 ![PowerShell](https://img.shields.io/badge/PowerShell-7.2%2B-5391FE?logo=powershell)
 [![Checks](https://github.com/Vivekp088/it-automation-toolkit/actions/workflows/checks.yml/badge.svg)](https://github.com/Vivekp088/it-automation-toolkit/actions/workflows/checks.yml)
 
-[Guided demo](docs/demo.md) · [Architecture](docs/architecture.md) · [Portfolio](https://vivekp088.github.io/)
+[Guided demo](docs/demo.md) · [Architecture](docs/architecture.md)
 
-[Launch app](https://vivekp088.github.io/work/tools/) · [Field guide](https://vivekp088.github.io/work/tools/guide.html) · [All applications](https://vivekp088.github.io/apps/)
+
+Take a printer ticket from a symptom to a documented handoff using read-only observations.
+
+[Open interactive demo](https://vivekp088.github.io/work/tools/) · [Getting started](https://vivekp088.github.io/work/tools/guide.html) · [FAQ](https://vivekp088.github.io/work/tools/guide.html#faq)
 
 </div>
+
+### Run locally
+
+The browser app ships in `site/` with its own data, styles and scripts. From the repository root, run `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open [localhost:8080](http://127.0.0.1:8080/). Use `python3` if needed. No account, cloud service or build is required. Stop the server with Ctrl+C. Work stays in the tab, so export before refreshing.
 
 Choose **Technician handoff · TXT** to download a dated plain-text snapshot of the current view. Verify unknown checks separately. The report includes current technician notes. Check the file for sensitive details before sharing.
 
@@ -21,11 +28,11 @@ Choose **Technician handoff · TXT** to download a dated plain-text snapshot of 
 
 IT Automation Toolkit is a read-only endpoint diagnostics and administration laboratory that transforms system observations into structured technician assessments. I built this project to investigate common support issues, distinguish missing information from verified findings, and compare diagnostic states across repeated observations. The toolkit combines PowerShell, Windows CIM, Linux system metadata, Python, SQLite and portable reporting to explore system health, security posture, troubleshooting and evidence-based handoffs without automatically modifying endpoints.
 
-## Technician Workbench v2.2
+## Browser workflow
 
 Launch the browser workspace locally with `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open http://127.0.0.1:8080. Start with a reported symptom, import collector JSON, inspect relevant checks, compare an earlier snapshot after confirming same endpoint and volume, and export a technician handoff. The separate [field guide](site/guide.html) contains setup and engineering notes. History reports refuse ambiguous platform aliases unless `--platform` is selected. All browser processing is local; the website cannot inspect a device directly. Synthetic examples are supplied. Browser timestamps use an ISO subset and millisecond comparison precision; numeric counters must be safe JavaScript integers. Python remains the canonical full history implementation. CI compares policy states across engines and exercises browser workflows.
 
-## Enterprise edition v2.0
+## Components and design
 
 | Component | Function |
 | --- | --- |
