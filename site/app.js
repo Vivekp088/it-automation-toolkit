@@ -22,3 +22,33 @@ let previousScenario="before";$("scenario").addEventListener("change",()=>{if(!p
 $("json").addEventListener("click",()=>{if(!current)return;const ticket=$("ticket").value.trim();if(ticket&&!/^[A-Za-z0-9_-]{1,40}$/.test(ticket)){message("Use only letters, numbers, underscore or hyphen for the ticket.",true);return;}download("endpoint-handoff.json",JSON.stringify({schema:1,ticket:ticket||null,device:current.device,platform:current.platform,provenance:current.provenance,captured_at:current.captured_at,snapshot_id:current.snapshot_id,baseline_id:comparison.length?baseline.snapshot_id:null,symptom:chosen(),disposition:$("disposition").value,notes:$("notes").value,counts:Endpoint.summary(rows),findings:rows,scope:"Read-only observations; not proof of repair."},null,2),"application/json");message("Handoff prepared for download.");});
 $("csv").addEventListener("click",()=>{if(current)download("endpoint-findings.csv",Endpoint.csv(rows),"text/csv");});$("print").addEventListener("click",()=>{printSummary();const filter=$("filter").value;$("filter").value="all";renderTable();window.addEventListener("afterprint",()=>{$("filter").value=filter;renderTable();},{once:true});window.print();});
 for(const e of document.querySelectorAll('input[name=symptom]'))e.addEventListener("change",updateTriage);$("triage").textContent=playbooks[chosen()].text;sample();
+
+
+// Export a point-in-time brief from the same values currently displayed.
+(() => {
+ const trigger = document.createElement('button');
+ trigger.type='button';
+ trigger.id='brief-download';
+ trigger.textContent='Technician handoff · TXT';
+ trigger.className='secondary';
+ document.getElementById('print').after(trigger);
+ const sections=[["origin", "Source"], ["scope", "Coverage"], ["ticket", "Ticket"], ["disposition", "Disposition"], ["total", "Checks"], ["ok", "OK"], ["review", "Review"], ["unknown", "Unknown or skipped"], ["info", "Informational"], ["priorities", "Relevant checks"], ["comparison", "Baseline comparison"], ["notes", "Next steps"]];
+ function read(id) {
+  const node=document.getElementById(id);
+  if(node instanceof HTMLSelectElement)return node.selectedOptions[0]?.textContent;
+  if(node.matches('textarea,input'))return node.value;
+  if(node.matches('ol,ul'))return Array.from(node.children,li=>'- '+li.textContent).join('\n');
+  if(node.matches('tbody'))return Array.from(node.rows,row=>Array.from(row.cells,c=>c.textContent).join(' / ')).join('\n');
+  return node.textContent;
+ }
+ trigger.addEventListener('click',()=>{
+  const now=new Date().toISOString();
+  const lines=['Technician handoff',now,'Verify unknown checks separately. The report includes current technician notes.'];
+  for(const [id,label] of sections)lines.push('',label.toUpperCase(),read(id)?.trim()||'—');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+  link.download='tools-'+now.slice(0,10)+'.txt';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+ });
+})();

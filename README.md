@@ -11,7 +11,11 @@ Vivek Patel · IT operations · PowerShell automation
 
 [Guided demo](docs/demo.md) · [Architecture](docs/architecture.md) · [Portfolio](https://vivekp088.github.io/)
 
+[Launch app](https://vivekp088.github.io/work/tools/) · [Field guide](https://vivekp088.github.io/work/tools/guide.html) · [All applications](https://vivekp088.github.io/apps/)
+
 </div>
+
+Choose **Technician handoff · TXT** to download a dated plain-text snapshot of the current view. Verify unknown checks separately. The report includes current technician notes. Check the file for sensitive details before sharing.
 
 ## Abstract
 
