@@ -129,3 +129,7 @@ Read-only educational toolkit, not an endpoint management platform. No remote ac
 ## Practice data and fleet history
 
 Open [site/datasets.html](site/datasets.html) on the local server. Six fictional tickets provide matching before/after JSON files and a one-click practice flow. The 1,000-observation JSONL supports the local `python import_fleet.py fleet.jsonl --database fleet.sqlite` importer. It validates every snapshot using the existing engine and creates a new database only after all records pass. Use the local collector for authorized native data. See the library for step-by-step exercises.
+
+## Start learning
+
+The public entry page now opens three short interactive beginner lessons using the project's actual teaching fixtures and assessment engine. Each lesson gives a task, optional hint, retry feedback and an explanation. The complete investigation or technician workspace is available separately at `site/workspace.html`; dataset links with existing query parameters still open the full tool. No account, installation, or persistent learning record is required.
