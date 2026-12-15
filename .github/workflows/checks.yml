@@ -99,6 +99,7 @@ jobs:
           trap 'kill $!' EXIT
           LOCAL_CHROME=$(which google-chrome) node tests/site-smoke.cjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: endpoint-browser-screenshots
           path: endpoint-*.png

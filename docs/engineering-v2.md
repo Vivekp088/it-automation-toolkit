@@ -30,3 +30,7 @@ The original threshold defect is reproducible: rounding 14.999 to two decimal pl
 ## Skills demonstrated
 
 PowerShell modules and CIM, Windows services and security posture, Linux memory, defensive data contracts, endpoint troubleshooting, Python, SQLite, SQL window functions, HTML reports, backup integrity, test design, GitHub Actions and administrative documentation.
+
+### v2.1 mobile layout regression
+
+The first real Chromium workflow [49463012358](https://github.com/Vivekp088/it-automation-toolkit/actions/runs/49463012358) reached the 320px layout assertion after executing the diagnostic interactions, but failed because document scrollWidth exceeded innerWidth. I adjusted narrow-screen grid tracks to allow shrinking and added overflow diagnostics and screenshot capture before the assertion. The next CI run must confirm the correction; no successful rerun is assumed here.
