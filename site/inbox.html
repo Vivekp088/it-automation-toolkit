@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Support inbox</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font: 16px/1.55 system-ui;
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      main,
+      header {
+        width: min(94%, 1180px);
+        margin: 24px auto;
+      }
+      header,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid;
+        padding-bottom: 16px;
+      }
+      header strong {
+        margin-right: auto;
+        font-size: 22px;
+      }
+      button,
+      select,
+      textarea,
+      input {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #8994a4;
+        border-radius: 6px;
+        padding: 10px;
+        background: transparent;
+        max-width: 100%;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover,
+      a:hover {
+        text-decoration: underline;
+      }
+      .primary {
+        color: white;
+        background: var(--a);
+        border: none;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2 {
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 52px);
+      }
+      small {
+        font: 600 13px monospace;
+      }
+      main > * {
+        min-width: 0;
+      }
+      textarea {
+        width: 100%;
+      }
+      body {
+        --bg: #eef3fa;
+        --ink: #183151;
+        --a: #1356c5;
+      }
+      header {
+        background: #162f50;
+        color: white;
+        margin: 0;
+        width: 100%;
+        padding: 20px 4%;
+      }
+      #desk {
+        display: grid;
+        grid-template-columns: 265px 1fr;
+        background: white;
+        min-height: 570px;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      aside {
+        background: #f7faff;
+      }
+      aside h2 {
+        padding: 0 18px;
+      }
+      aside button {
+        border: 0;
+        text-align: left;
+        width: 100%;
+        padding: 18px;
+      }
+      aside [aria-pressed="true"] {
+        background: #dae9ff;
+        border-left: 4px solid var(--a);
+      }
+      span {
+        font-weight: 400;
+      }
+      small {
+        color: var(--a);
+      }
+      section {
+        padding: clamp(16px, 3vw, 42px);
+        min-width: 0;
+      }
+      progress {
+        width: 100%;
+        height: 10px;
+        accent-color: var(--a);
+      }
+      [role="log"] {
+        min-height: 170px;
+        overflow-wrap: anywhere;
+      }
+      [role="log"] p {
+        padding: 14px;
+        background: #eef3fa;
+        width: fit-content;
+        border-radius: 16px;
+      }
+      [role="log"] p:nth-child(even) {
+        margin-left: auto;
+        background: #dceaff;
+      }
+      footer {
+        border-top: 1px solid #cedbec;
+        padding-top: 18px;
+      }
+      footer button {
+        margin: 4px;
+      }
+      [v-cloak] {
+        display: none;
+      }
+      @media (max-width: 720px) {
+        #desk {
+          display: block;
+        }
+        aside {
+          display: flex;
+          overflow: auto;
+        }
+        aside h2 {
+          display: none;
+        }
+        aside button {
+          min-width: 170px;
+        }
+      }
+    </style>
+    <script defer src="engine.js"></script>
+    <script defer src="samples.js"></script>
+    <script defer src="inbox.bundle.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>Support inbox</strong><a href="./">All tools</a
+      ><a href="https://vivekp088.github.io/apps/">Portfolio</a>
+    </header>
+    <main>
+      <div id="desk" v-cloak>
+        <aside>
+          <h2>My shift</h2>
+          <button
+            v-for="(item,i) in tasks"
+            @click="idx=i"
+            :aria-pressed="i===idx"
+          >
+            <small>#{{1042-i}} / {{item.caller}}</small
+            ><br />{{item.title}}<br /><span>{{stages[item.step]}}</span>
+          </button>
+        </aside>
+        <section>
+          <small>TRAINING SHIFT / {{t.caller}}</small>
+          <h1>{{t.title}}</h1>
+          <progress
+            :value="t.step"
+            max="5"
+            aria-label="Ticket progress"
+          ></progress>
+          <div role="log"><p v-for="line in t.history">{{line}}</p></div>
+          <footer>
+            <div v-if="t.step>=3">
+              <strong>{{t.metric}}</strong>
+              <p>
+                Before · {{checks[0].detail}}<br />After · {{checks[1].detail}}
+              </p>
+            </div>
+            <label v-if="t.step===4"
+              >Resolution notes<textarea v-model="t.notes"></textarea>
+            </label>
+            <button
+              class="primary"
+              v-if="t.step<5"
+              @click="advance"
+              :disabled="t.step===4&&!t.notes.trim()"
+            >
+              {{[t.question,stages[1],t.fix,stages[3],stages[4]][t.step]}} →
+            </button>
+            <button v-else @click="download">Save history ↓</button
+            ><button v-if="t.step<4" @click="t.hint=help[t.step]">
+              {{t.step<2?'Skip to repair':'Resolve now'}}
+            </button>
+            <p role="status">{{t.hint}}</p>
+            Simulated devices · Export before leaving.
+          </footer>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
