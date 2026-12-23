@@ -2,6 +2,8 @@
 
 # IT Automation & Service Desk Lab
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repository-banner-dark.svg"><img src="docs/assets/repository-banner-light.svg" alt="IT Automation &amp; Service Desk Lab — Endpoint diagnostics • Automation • Handoffs" width="760"></picture>
+
 Turn a request into an assigned ticket. Automate routine checks and verify the result with the user.
 
 [Open the ticket queue](https://vivekp088.github.io/work/tools/queue.html) · [Local exercise](https://vivekp088.github.io/work/tools/queue.html#bench)
@@ -147,3 +149,7 @@ Move the exported queue.json to the repository root and run the command in Power
 ```powershell
 ./Export-AssignmentPlan.ps1 -Queue ./queue.json -OutputFile ./assignments.csv
 ```
+
+## Contributing
+
+See [contribution guidelines](CONTRIBUTING.md) for reproducible changes and validation expectations.
