@@ -2,6 +2,14 @@
 
 Start with [README.md](README.md), the [architecture](docs/architecture.md) and the [lab guide](docs/web-workspace.md). Open a focused issue or pull request with the affected workflow, a reproducible example and the expected result.
 
+## Review the workflow
+
+Use the printer ticket to follow assignment and verification. Then compare a synthetic 15% free-space reading with 15% and 20% thresholds in the policy tests.
+
+At the boundary the expected result is OK. Raising the threshold changes it to Review. Missing measurements require separate handling.
+
+[Compare the capture and its source revision](docs/case-study/README.md).
+
 ## Validation before review
 
 Use Python 3.12 and Node 22 where applicable; PowerShell 7 for PowerShell tests. Run the repository's existing checks from its root:
