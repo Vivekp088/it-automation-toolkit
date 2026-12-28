@@ -168,8 +168,11 @@ const pw = require("playwright"),
     }));
     assert(layout.scroll <= layout.width, JSON.stringify(layout));
     await p.reload();
-    await p.click('[data-job="slow"]');
-    await p.click("#draft-note");
+    await p.waitForFunction(() => document.querySelector("#total").textContent === "11");
+    await p.locator('[data-job="slow"]').press("Enter");
+    assert.equal(await p.inputValue("#ticket"), "PC-027");
+    // The practice case scrolls the triage panel into view on narrow screens.
+    await p.locator("#draft-note").press("Enter");
     assert.match(await p.inputValue("#notes"), /Storage: Review → OK/);
     assert.match(await p.locator("#comparison").textContent(), /3 changed/);
     await p.fill("#notes", "");
