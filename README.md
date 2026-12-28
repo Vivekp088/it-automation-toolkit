@@ -2,6 +2,8 @@
 
 # IT Automation & Service Desk Lab
 
+[**Illustrated case study**](docs/case-study/README.md) · [Open demo](https://vivekp088.github.io/work/tools/queue.html)
+
 Turn a request into an assigned ticket. Automate routine checks and verify the result with the user.
 
 [Open the ticket queue](https://vivekp088.github.io/work/tools/queue.html) · [Local exercise](https://vivekp088.github.io/work/tools/queue.html#bench)
