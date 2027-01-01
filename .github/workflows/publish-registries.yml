@@ -1,0 +1,87 @@
+name: Publish DeskChecks
+on:
+  pull_request:
+    paths: ['.github/workflows/publish-registries.yml']
+  workflow_dispatch:
+    inputs:
+      registry:
+        type: choice
+        description: Validate only or publish one verified distribution
+        required: true
+        default: validate
+        options: [validate, pypi, psgallery]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify release downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v2.2.0 --repo "$GITHUB_REPOSITORY" -p DeskChecks-2.2.0.zip -p vivek_desk_checks-2.2.0-py3-none-any.whl
+          echo 'afbd7139a0b3692ca9018e816fe54c709c35741fcdf50efedcc2afc97783cbf2  DeskChecks-2.2.0.zip' | sha256sum -c -
+          echo '7efd25011d4a50bd8701fe632ab1d6e6550a486772469af24069a1d119e3cfa2  vivek_desk_checks-2.2.0-py3-none-any.whl' | sha256sum -c -
+      - name: Check Python metadata
+        run: |
+          python -m pip install twine
+          python -m twine check --strict *.whl
+      - name: Package and test the module in a temporary registry
+        shell: pwsh
+        run: |
+          Expand-Archive ./DeskChecks-2.2.0.zip ./tools
+          Test-ModuleManifest ./tools/DeskChecks/DeskChecks.psd1
+          New-Item -ItemType Directory -Path gallery,localrepo
+          Compress-PSResource -Path ./tools/DeskChecks -DestinationPath ./gallery
+          Register-PSResourceRepository -Name LocalTest -Uri "$PWD/localrepo" -Trusted
+          Publish-PSResource -NupkgPath ./gallery/DeskChecks.2.2.0.nupkg -Repository LocalTest
+          Install-PSResource DeskChecks -Repository LocalTest -Scope CurrentUser
+          Import-Module DeskChecks -RequiredVersion 2.2.0
+          if ((Format-TicketSummary -Rows @(Get-SupportSnapshot -Example) | Out-String) -notmatch 'Follow-up items: 2 of 3') { throw 'Example failed' }
+      - uses: actions/upload-artifact@v4
+        if: inputs.registry == 'pypi'
+        with:
+          name: wheel
+          path: vivek_desk_checks-2.2.0-py3-none-any.whl
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: inputs.registry == 'psgallery'
+        with:
+          name: module
+          path: gallery/DeskChecks.2.2.0.nupkg
+          retention-days: 1
+          if-no-files-found: error
+  python:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.registry == 'pypi'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+  powershell:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.registry == 'psgallery'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: module
+          path: dist
+      - name: Publish module
+        shell: pwsh
+        env:
+          PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
+        run: |
+          if (!$env:PSGALLERY_API_KEY) { throw 'Missing PSGALLERY_API_KEY' }
+          Publish-PSResource -NupkgPath ./dist/DeskChecks.2.2.0.nupkg -Repository PSGallery -ApiKey $env:PSGALLERY_API_KEY
