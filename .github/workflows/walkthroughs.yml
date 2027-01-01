@@ -1,0 +1,51 @@
+name: Offline lab image
+on:
+  pull_request:
+    paths:
+      - packaging/Dockerfile
+      - .github/workflows/walkthroughs.yml
+      - '*_demo.py'
+      - test_walkthroughs.py
+      - verify_backup.py
+      - enterprise.py
+      - fixtures/enterprise-*.json
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/vivekp088/it-automation-toolkit
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          docker build -f packaging/Dockerfile -t lab:test .
+          docker run --rm --network none --read-only --tmpfs /tmp lab:test
+  publish:
+    needs: test
+    if: github.event_name == 'release' && !github.event.release.prerelease
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          docker build -f packaging/Dockerfile -t "$IMAGE:$GITHUB_REF_NAME" .
+          docker run --rm --network none --read-only --tmpfs /tmp "$IMAGE:$GITHUB_REF_NAME"
+      - name: Push tested image
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_REF_NAME"
