@@ -4,27 +4,22 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repository-banner-dark.svg"><img src="docs/assets/repository-banner-light.svg" alt="IT Automation &amp; Service Desk Lab — Endpoint diagnostics • Automation • Handoffs" width="760"></picture>
 
-[**Illustrated case study**](docs/case-study/README.md) · [Contributing](CONTRIBUTING.md) · [Open demo](https://vivekp088.github.io/work/tools/queue.html)
+[Try the ticket queue](https://vivekp088.github.io/work/tools/queue.html) · [Guided demo](docs/demo.md) · [Illustrated case study](docs/case-study/README.md)
 
-Turn a request into an assigned ticket. Automate routine checks and verify the result with the user.
-
-[Open the ticket queue](https://vivekp088.github.io/work/tools/queue.html) · [Local exercise](https://vivekp088.github.io/work/tools/queue.html#bench)
-
-**Read-only endpoint diagnostics. Clear technician handoffs.**
-
-Vivek Patel · IT operations · PowerShell automation
-
-![PowerShell](https://img.shields.io/badge/PowerShell-7.2%2B-5391FE?logo=powershell)
 [![Checks](https://github.com/Vivekp088/it-automation-toolkit/actions/workflows/checks.yml/badge.svg)](https://github.com/Vivekp088/it-automation-toolkit/actions/workflows/checks.yml)
 
-[Guided demo](docs/demo.md) · [Architecture](docs/architecture.md)
-
-
-Take a printer ticket from a symptom to a documented handoff using read-only observations.
-
-[Open interactive demo](https://vivekp088.github.io/work/tools/) · [Getting started](https://vivekp088.github.io/work/tools/guide.html) · [FAQ](https://vivekp088.github.io/work/tools/guide.html#faq)
-
 </div>
+
+Start with a printer ticket or a restored file. Use the same checks the toolkit runs to see which details are worth putting in a handoff.
+
+## Try a troubleshooting exercise
+
+Download the [source ZIP](https://github.com/Vivekp088/it-automation-toolkit/archive/refs/heads/main.zip), extract it and open a terminal in the project folder. Both examples run offline with Python 3.12. Use `python3` if needed. No extra packages or admin access required.
+
+- [The file size matches. Why is the order wrong?](docs/troubleshooting/restore.md) Run `python restore_demo.py` to catch a one-digit change in a restored CSV.
+- [The print alert disappeared. Can I close the ticket?](docs/troubleshooting/spooler.md) Run `python spooler_demo.py` to see what happens when a service check loses its data.
+
+[Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Browser guide](https://vivekp088.github.io/work/tools/guide.html)
 
 ### Run locally
 

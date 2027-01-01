@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.1.0
+- Reproduce a same-size CSV restore mismatch and a missing Print Spooler observation offline.
+- Add troubleshooting guides and regression tests for both examples.
+
 ## v2.0
 - Native PowerShell Windows/Linux endpoint observations.
 - Strict schema, SQLite history, policy checks and offline HTML dashboard.
