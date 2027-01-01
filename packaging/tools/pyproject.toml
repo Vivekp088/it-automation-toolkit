@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vivek-desk-checks"
+version = "2.2.0"
+description = "Compare restored files and assess service desk snapshots offline"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Vivek Patel"}]
+
+[project.urls]
+Repository = "https://github.com/Vivekp088/it-automation-toolkit"
+
+[project.scripts]
+desk-verify = "desk_checks.verify_backup:main"
+desk-policy = "desk_checks.diagnostic_policy:main"
+
+[tool.setuptools]
+packages = ["desk_checks"]

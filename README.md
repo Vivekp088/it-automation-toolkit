@@ -12,6 +12,12 @@
 
 Start with a printer ticket or a restored file. Use the same checks the toolkit runs to see which details are worth putting in a handoff.
 
+## Install DeskChecks
+
+[PowerShell module and Python wheel](https://github.com/Vivekp088/it-automation-toolkit/releases) · [Installation and examples](packaging/tools/README.md)
+
+Use PowerShell to turn a storage or service check into a ticket note. Use Python to compare two files or evaluate a saved endpoint snapshot against your own thresholds.
+
 ## Try a troubleshooting exercise
 
 Download the [source ZIP](https://github.com/Vivekp088/it-automation-toolkit/archive/refs/heads/main.zip), extract it and open a terminal in the project folder. Both examples run offline with Python 3.12. Use `python3` if needed. No extra packages or admin access required.
@@ -21,15 +27,19 @@ Download the [source ZIP](https://github.com/Vivekp088/it-automation-toolkit/arc
 
 [Run in Docker](packaging/README.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Browser guide](https://vivekp088.github.io/work/tools/guide.html)
 
+<details>
+<summary>Watch both examples run</summary>
+
+![A same-size CSV mismatch followed by a successful comparison](docs/assets/restore.gif)
+![Spooler snapshots show Stopped, Unknown and Running](docs/assets/printer.gif)
+
+</details>
+
 ### Run locally
 
 The browser app ships in `site/` with its own data, styles and scripts. From the repository root, run `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open [localhost:8080](http://127.0.0.1:8080/). Use `python3` if needed. No account, cloud service or build is required. Stop the server with Ctrl+C. Work stays in the tab, so export before refreshing.
 
 Choose **Technician handoff · TXT** to download a dated plain-text snapshot of the current view. Verify unknown checks separately. The report includes current technician notes. Check the file for sensitive details before sharing.
-
-## Abstract
-
-IT Automation Toolkit is a read-only endpoint diagnostics and administration laboratory that transforms system observations into structured technician assessments. I built this project to investigate common support issues, distinguish missing information from verified findings, and compare diagnostic states across repeated observations. The toolkit combines PowerShell, Windows CIM, Linux system metadata, Python, SQLite and portable reporting to explore system health, security posture, troubleshooting and evidence-based handoffs without automatically modifying endpoints.
 
 ## Browser workflow
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.2.0
+- Package the PowerShell commands as DeskChecks and the Python checks as a wheel.
+- Test installed distributions on Windows and Linux and publish checksums.
+- Add two short demos using synthetic data.
+
 ## v2.1.0
 - Reproduce a same-size CSV restore mismatch and a missing Print Spooler observation offline.
 - Add troubleshooting guides and regression tests for both examples.
