@@ -19,7 +19,7 @@ Download the [source ZIP](https://github.com/Vivekp088/it-automation-toolkit/arc
 - [The file size matches. Why is the order wrong?](docs/troubleshooting/restore.md) Run `python restore_demo.py` to catch a one-digit change in a restored CSV.
 - [The print alert disappeared. Can I close the ticket?](docs/troubleshooting/spooler.md) Run `python spooler_demo.py` to see what happens when a service check loses its data.
 
-[Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Browser guide](https://vivekp088.github.io/work/tools/guide.html)
+[Run in Docker](packaging/README.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Browser guide](https://vivekp088.github.io/work/tools/guide.html)
 
 ### Run locally
 
